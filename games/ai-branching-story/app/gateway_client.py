@@ -12,7 +12,8 @@ class GatewayClient:
         self._client = httpx.AsyncClient(
             base_url=self.base_url,
             headers={"X-API-Key": self.api_key} if self.api_key else {},
-            timeout=60.0,
+            # Local quantized model w/ thinking runs ~4 tok/s; a story turn can exceed 60s.
+            timeout=180.0,
         )
 
     async def chat(self, message: str, conversation_id: int | None) -> dict:
