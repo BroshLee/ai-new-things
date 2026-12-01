@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Apex Training</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main id="app">
+    <h1>Apex Training</h1>
+    <p class="tagline">Drills modeled on how F1 drivers and other elite athletes actually train reaction and attention — reaction-light grids and 3D multiple-object tracking — not just another reflex test.</p>
+
+    <section id="hub">
+      <p id="streak-line"></p>
+      <div class="drill-cards">
+        <button class="drill-card" data-drill="reaction-grid">
+          <strong>Reaction Grid</strong>
+          <span>React to the right spot, fast. Modeled on BlazePod/FitLight reaction-light drills.</span>
+        </button>
+        <button class="drill-card" data-drill="tracker">
+          <strong>Tracker</strong>
+          <span>Track moving targets with your eyes only. Modeled on NeuroTracker, used by F1/MotoGP drivers.</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="reaction-grid-menu" hidden>
+      <button class="back-btn" data-back-to="hub">&larr; Back</button>
+      <h2>Reaction Grid</h2>
+      <p class="instructions">Click the lit cell as fast as you can. A different-colored cell means: don't click anything.</p>
+      <div class="option-group">
+        <span class="option-label">Rounds</span>
+        <div class="option-row" id="rg-rounds-row">
+          <button class="option-btn" data-rounds="15">15</button>
+          <button class="option-btn" data-rounds="25">25</button>
+          <button class="option-btn" data-rounds="40">40</button>
+        </div>
+      </div>
+      <div class="option-group">
+        <span class="option-label">Difficulty</span>
+        <div class="option-row" id="rg-difficulty-row">
+          <button class="option-btn" data-difficulty="easy">Easy</button>
+          <button class="option-btn" data-difficulty="medium">Medium</button>
+          <button class="option-btn" data-difficulty="hard">Hard</button>
+          <button class="option-btn" data-difficulty="expert">Expert</button>
+        </div>
+      </div>
+      <button id="rg-start-btn">Start</button>
+    </section>
+
+    <section id="reaction-grid-game" hidden>
+      <div class="hud">
+        <span id="rg-hud-round"></span>
+        <span id="rg-hud-score"></span>
+      </div>
+      <div id="rg-grid"></div>
+    </section>
+
+    <section id="reaction-grid-results" hidden>
+      <h2>Session complete</h2>
+      <p id="rg-results-config"></p>
+      <p id="rg-results-score"></p>
+      <p class="headline-stat" id="rg-results-avg-ms"></p>
+      <ul id="rg-results-breakdown"></ul>
+      <p id="rg-results-streak"></p>
+      <button class="again-btn" data-drill="reaction-grid">Play again</button>
+      <button class="back-btn" data-back-to="hub">&larr; Back to drills</button>
+    </section>
+
+    <section id="tracker-menu" hidden>
+      <button class="back-btn" data-back-to="hub">&larr; Back</button>
+      <h2>Tracker</h2>
+      <p class="instructions">Watch the highlighted dots. Once they start moving, track them with your eyes only — no clicking yet. When they stop, click every dot you believe was highlighted.</p>
+      <div class="option-group">
+        <span class="option-label">Rounds</span>
+        <div class="option-row" id="tr-rounds-row">
+          <button class="option-btn" data-rounds="6">6</button>
+          <button class="option-btn" data-rounds="8">8</button>
+          <button class="option-btn" data-rounds="12">12</button>
+        </div>
+      </div>
+      <div class="option-group">
+        <span class="option-label">Difficulty</span>
+        <div class="option-row" id="tr-difficulty-row">
+          <button class="option-btn" data-difficulty="easy">Easy</button>
+          <button class="option-btn" data-difficulty="medium">Medium</button>
+          <button class="option-btn" data-difficulty="hard">Hard</button>
+          <button class="option-btn" data-difficulty="expert">Expert</button>
+        </div>
+      </div>
+      <button id="tr-start-btn">Start</button>
+    </section>
+
+    <section id="tracker-game" hidden>
+      <div class="hud">
+        <span id="tr-hud-round"></span>
+        <span id="tr-hud-phase"></span>
+      </div>
+      <canvas id="tr-board" width="480" height="420"></canvas>
+      <button id="tr-submit-btn" hidden>Submit selection</button>
+    </section>
+
+    <section id="tracker-results" hidden>
+      <h2>Session complete</h2>
+      <p id="tr-results-config"></p>
+      <p id="tr-results-score"></p>
+      <p class="headline-stat" id="tr-results-speed"></p>
+      <ul id="tr-results-breakdown"></ul>
+      <p id="tr-results-streak"></p>
+      <button class="again-btn" data-drill="tracker">Play again</button>
+      <button class="back-btn" data-back-to="hub">&larr; Back to drills</button>
+    </section>
+
+    <p id="error" hidden></p>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

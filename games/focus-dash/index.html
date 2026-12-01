@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Focus Dash</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main id="app">
+    <h1>Focus Dash</h1>
+    <p class="tagline">React to circles. Let squares pass. One slip-up at a time, it trains the two things endless-scroll habits wear down: sustained attention and impulse control.</p>
+
+    <section id="menu">
+      <p id="streak-line"></p>
+      <p class="instructions">Press <kbd>Space</kbd> or tap the board when a circle reaches the line. Do nothing for squares.</p>
+
+      <div class="option-group">
+        <span class="option-label">Duration</span>
+        <div class="option-row" id="duration-row">
+          <button class="option-btn" data-seconds="60">60s</button>
+          <button class="option-btn" data-seconds="90">90s</button>
+          <button class="option-btn" data-seconds="180">180s</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <span class="option-label">Difficulty</span>
+        <div class="option-row" id="difficulty-row">
+          <button class="option-btn" data-difficulty="easy">Easy</button>
+          <button class="option-btn" data-difficulty="medium">Medium</button>
+          <button class="option-btn" data-difficulty="hard">Hard</button>
+          <button class="option-btn" data-difficulty="expert">Expert</button>
+        </div>
+      </div>
+
+      <button id="start-btn">Start</button>
+    </section>
+
+    <section id="game" hidden>
+      <div class="hud">
+        <span id="hud-time"></span>
+        <span id="hud-score"></span>
+      </div>
+      <canvas id="board" width="480" height="420"></canvas>
+    </section>
+
+    <section id="results" hidden>
+      <h2>Session complete</h2>
+      <p id="results-config"></p>
+      <p id="results-score"></p>
+      <ul id="results-breakdown"></ul>
+      <p id="results-streak"></p>
+      <button id="again-btn">Play again</button>
+    </section>
+
+    <p id="error" hidden></p>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
