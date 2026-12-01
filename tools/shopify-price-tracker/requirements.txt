@@ -1,0 +1,11 @@
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+httpx==0.29.0
+python-dotenv==1.2.4
+# beautifulsoup4's soupsieve dep has 3 open CVEs (ReDoS/RecursionError in CSS
+# selector parsing) with fixes only published for Python>=3.11; not reachable here
+# since app/price_extraction.py only uses find()/find_all(), never select()/
+# select_one() — soupsieve's vulnerable code path is never invoked. See pip-audit output.
+beautifulsoup4==4.15.0
+lxml==6.2.1
+apscheduler==3.11.3

@@ -1,0 +1,160 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #121318;
+  color: #e5e7eb;
+  max-width: 720px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  line-height: 1.5;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.tagline {
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+#add-form {
+  background: #1a1c22;
+  border: 1px solid #2a2d36;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+#add-competitor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#add-competitor-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+input {
+  background: #121318;
+  border: 1px solid #2a2d36;
+  border-radius: 6px;
+  color: #e5e7eb;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.95rem;
+}
+
+button {
+  background: #2a2d36;
+  color: #e5e7eb;
+  border: 1px solid #3a3f4b;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+button:hover {
+  background: #343844;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error {
+  color: #f87171;
+  margin-top: 0.5rem;
+}
+
+.competitor-card {
+  background: #1a1c22;
+  border: 1px solid #2a2d36;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.card-header a {
+  color: #60a5fa;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.price-line {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.trend-line,
+.comparison-line,
+.last-checked {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  margin: 0.15rem 0;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.edit-panel {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.edit-panel[hidden] {
+  display: none;
+}
+
+.edit-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.insight-panel {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: #121318;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.insight-panel .disclaimer {
+  color: #9ca3af;
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+#empty-state {
+  color: #9ca3af;
+}
