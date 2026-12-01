@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AI Branching Story</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main id="app">
+    <h1>AI Branching Story</h1>
+
+    <section id="setup">
+      <label for="genre">Genre</label>
+      <input id="genre" type="text" value="fantasy adventure" />
+      <button id="start-btn">Begin</button>
+    </section>
+
+    <section id="story" hidden>
+      <p id="narrative"></p>
+      <div id="choices"></div>
+      <p id="ended" hidden>THE END</p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
