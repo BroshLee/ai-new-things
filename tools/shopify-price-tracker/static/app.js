@@ -1,10 +1,25 @@
 const listEl = document.getElementById("competitor-list");
 const emptyStateEl = document.getElementById("empty-state");
 const formErrorEl = document.getElementById("form-error");
+const toastEl = document.getElementById("toast");
 
 function showFormError(message) {
   formErrorEl.textContent = message;
   formErrorEl.hidden = false;
+}
+
+let toastTimeoutId = null;
+
+// Non-blocking, auto-dismissing — never use window.alert()/confirm(), they freeze
+// the whole page (and anything automating it) until manually dismissed.
+function showToast(message, variant = "info") {
+  toastEl.textContent = message;
+  toastEl.className = variant === "info" ? "" : `toast-${variant}`;
+  toastEl.hidden = false;
+  clearTimeout(toastTimeoutId);
+  toastTimeoutId = setTimeout(() => {
+    toastEl.hidden = true;
+  }, 4000);
 }
 
 async function apiRequest(path, options) {
@@ -92,13 +107,49 @@ function renderCard(competitor) {
 
   card.querySelector(".check-now-btn").addEventListener("click", () => checkNow(competitor.id, card));
   card.querySelector(".insight-btn").addEventListener("click", () => getInsight(competitor.id, card));
-  card.querySelector(".delete-btn").addEventListener("click", () => deleteCompetitor(competitor.id));
+  wireDeleteButton(card, competitor.id);
   card.querySelector(".edit-btn").addEventListener("click", () => {
     card.querySelector(".edit-panel").hidden = false;
   });
   card.querySelector(".save-edit-btn").addEventListener("click", () => saveEdit(competitor.id, card));
 
   return card;
+}
+
+const DELETE_CONFIRM_TIMEOUT_MS = 4000;
+
+// Click once to arm ("Confirm delete?"), click again within the window to actually
+// delete. Auto-reverts if not confirmed — no blocking window.confirm() dialog.
+function wireDeleteButton(card, id) {
+  const btn = card.querySelector(".delete-btn");
+  let confirming = false;
+  let revertTimeoutId = null;
+
+  function reset() {
+    confirming = false;
+    btn.textContent = "Delete";
+    btn.classList.remove("confirming");
+  }
+
+  btn.addEventListener("click", async () => {
+    if (!confirming) {
+      confirming = true;
+      btn.textContent = "Confirm delete?";
+      btn.classList.add("confirming");
+      revertTimeoutId = setTimeout(reset, DELETE_CONFIRM_TIMEOUT_MS);
+      return;
+    }
+
+    clearTimeout(revertTimeoutId);
+    const result = await apiRequest(`/competitors/${id}`, { method: "DELETE" });
+    if (!result.ok) {
+      reset();
+      showToast(result.body?.detail || "Delete failed.", "error");
+      return;
+    }
+    showToast("Competitor removed.", "success");
+    await loadCompetitors();
+  });
 }
 
 function escapeHtml(value) {
@@ -118,7 +169,7 @@ async function checkNow(id, card) {
   btn.textContent = "Check now";
 
   if (!result.ok) {
-    alert(result.body?.detail || "Check failed.");
+    showToast(result.body?.detail || "Check failed.", "error");
     return;
   }
   await loadCompetitors();
@@ -146,16 +197,6 @@ async function getInsight(id, card) {
   panel.appendChild(disclaimer);
 }
 
-async function deleteCompetitor(id) {
-  if (!confirm("Stop tracking this competitor? This removes its price history too.")) return;
-  const result = await apiRequest(`/competitors/${id}`, { method: "DELETE" });
-  if (!result.ok) {
-    alert(result.body?.detail || "Delete failed.");
-    return;
-  }
-  await loadCompetitors();
-}
-
 async function saveEdit(id, card) {
   const yourPrice = card.querySelector(".edit-your-price").value;
   const yourCurrency = card.querySelector(".edit-your-currency").value;
@@ -171,9 +212,10 @@ async function saveEdit(id, card) {
   });
 
   if (!result.ok) {
-    alert(result.body?.detail || "Update failed.");
+    showToast(result.body?.detail || "Update failed.", "error");
     return;
   }
+  showToast("Saved.", "success");
   await loadCompetitors();
 }
 
